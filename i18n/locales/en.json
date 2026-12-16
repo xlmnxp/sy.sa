@@ -2,55 +2,117 @@
   "navigation": {
     "home": "Home",
     "repositories": "Repositories",
-    "services": "Services"
+    "services": "Services",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "mobileMenu": "Site navigation",
+    "primary": "Primary"
+  },
+  "accessibility": {
+    "skipToContent": "Skip to content",
+    "switchLanguage": "Switch language to Arabic",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "opensInNewTab": "opens in a new tab",
+    "externalLink": "External link"
+  },
+  "meta": {
+    "homeDescription": "Portfolio of Salem Yaslem Al-Saiari, a software and DevOps engineer in Riyadh working with Kubernetes, cloud infrastructure, and CI/CD.",
+    "reposDescription": "Open-source repositories by Salem Yaslem Al-Saiari on GitHub.",
+    "servicesDescription": "Public network services run by Salem Yaslem Al-Saiari: a Yggdrasil public peer and a Bridge46 IPv4/IPv6 bridge."
   },
   "home": {
-    "about": "About Me",
+    "downloadCV": "Download CV (PDF)",
+    "emailMe": "Email me",
+    "basedIn": "Based in",
+    "currentRole": "Current role",
+    "certified": "Certified",
+    "explore": "Repositories & public services",
+    "reposCardTitle": "GitHub repositories",
+    "reposCardDescription": "Open-source projects and experiments, searchable and sorted by stars, name, or last update.",
+    "reposCardAction": "Browse repositories",
+    "servicesCardTitle": "Public network services",
+    "servicesCardDescription": "A Yggdrasil public peer and a Bridge46 IPv4/IPv6 bridge, open for anyone to use.",
+    "servicesCardAction": "Explore services",
     "experience": "Experience",
+    "current": "Current",
+    "showHistory": "Show full role history ({count} periods)",
+    "hideHistory": "Hide role history",
     "skills": "Skills",
     "education": "Education",
     "certificates": "Certificates",
-    "contact": "Contact",
-    "connect": "Connect",
-    "location": "Location",
+    "credentials": "Education & certificates",
+    "contact": "Get in touch",
+    "contactLead": "Open to conversations about software, DevOps, and cloud infrastructure. Email is the fastest way to reach me.",
     "email": "Email",
+    "location": "Location",
+    "copyEmail": "Copy email",
+    "emailCopied": "Email copied",
+    "findMeOnline": "Find me online",
     "allRightsReserved": "All rights reserved",
+    "footerTagline": "Software & DevOps engineer in Riyadh.",
     "at": "at",
     "in": "in",
-    "downloadCV": "Get my CV",
     "issuedBy": "Issued by",
     "issueDate": "Issue Date",
     "certificateId": "Certificate ID",
-    "viewCertificate": "View Certificate"
+    "viewCertificate": "View certificate"
   },
   "repos": {
-    "title": "My GitHub Repositories",
+    "title": "GitHub Repositories",
+    "intro": "Open-source projects and experiments from GitHub.",
     "search": "Search repositories...",
+    "searchLabel": "Search repositories",
+    "sortLabel": "Sort repositories",
     "sort": {
       "stars": "Sort by Stars",
       "name": "Sort by Name",
       "updated": "Sort by Last Updated"
     },
     "noResults": "No repositories found matching your search.",
-    "loading": "Loading...",
+    "loading": "Loading repositories...",
     "error": "Failed to load repositories. Please try again later.",
-    "updated": "Updated"
+    "updated": "Updated",
+    "noDescription": "No description provided.",
+    "stars": "stars",
+    "forks": "forks"
   },
   "services": {
     "title": "Public Services",
+    "intro": "Public infrastructure services I run for the community.",
     "yggdrasil": {
       "title": "Yggdrasil Network Public Peer",
       "description": "Yggdrasil Network is a decentralized peer-to-peer network that creates an encrypted IPv6 mesh network. This public peer helps users connect to the Yggdrasil network and enhance its connectivity.",
-      "endpoints": "Available Endpoints"
+      "endpoints": "Available endpoints",
+      "steps": {
+        "one": "Install Yggdrasil on your system",
+        "two": "Add the peer address to your Yggdrasil configuration",
+        "three": "Restart the Yggdrasil service"
+      }
     },
     "bridge46": {
       "title": "Public Bridge46 Node",
-      "description": "Bridge46 is a service that provides IPv4/IPv6 connectivity bridging. This public node helps users access IPv6 resources from IPv4-only networks."
+      "description": "Bridge46 is a service that provides IPv4/IPv6 connectivity bridging. This public node helps users access IPv6 resources from IPv4-only networks.",
+      "urlLabel": "Service URL"
     },
     "common": {
       "note": "Note",
       "disclaimer": "The service is provided as-is without any warranties",
-      "howToUse": "How to Use"
+      "howToUse": "How to use",
+      "bridgeHowTo": "Create a CNAME record pointing to",
+      "bridgeHowToAfter": "next to your existing AAAA record in your DNS zone. Bridge46 handles the IPv4/IPv6 translation automatically.",
+      "features": "Features",
+      "featureBridge": "IPv4 to IPv6 bridging",
+      "featurePublic": "Public access",
+      "featureNoRegistration": "No registration required",
+      "supportedProtocols": "Supported protocols",
+      "protocolHttp": "HTTP",
+      "protocolHttps": "HTTPS",
+      "protocolWs": "WebSocket (ws)",
+      "protocolWss": "Secure WebSocket (wss)",
+      "protocolMinecraft": "Minecraft (TCP)",
+      "noteSites": "Some websites might not work due to their security policies",
+      "noteHttps": "HTTPS connections are supported and recommended"
     }
   }
 }

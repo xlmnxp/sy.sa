@@ -11,14 +11,21 @@
         }
     ],
     "email": "s@sy.sa",
-    "summary": "Experienced professional with a strong background in utilizing various tools and technologies related to cloud computing, web development, DevOps, system administration, version control, containerization, and continuous integration/continuous deployment (CI/CD).",
+    "summary": "Software and DevOps engineer based in Riyadh, currently a Software Engineer at Jeel Pay. I work across cloud infrastructure, backend services, and automated delivery pipelines, with hands-on depth in Kubernetes, Terraform, and CI/CD.",
     "experiences": [
+        {
+            "company": "Jeel Pay",
+            "position": "Software Engineer",
+            "startDate": "September 2026",
+            "endDate": "Present",
+            "responsibilities": []
+        },
         {
             "company": "Saudi Data and AI Authority (SDAIA)",
             "position": "DevOps and Automation Specialist",
             "type": "Part-time",
             "startDate": "February 2025",
-            "endDate": "Present",
+            "endDate": "August 2026",
             "responsibilities": [
                 "Develop and maintain Deem Meet backend services and infrastructure using Kubernetes, Helm, and Ansible",
                 "Configure and optimize LiveKit platform for Deem Meet requirements, including performance tuning and issue resolution",
@@ -110,61 +117,50 @@
             "issueDate": "2025",
             "certificateId": "LF-fo87wpb5ee",
             "url": "https://www.credly.com/badges/2bc89238-bd2b-425f-a810-68cee6972a57",
-            "badgeImageUrl": "https://images.credly.com/images/8b8ed108-e77d-4396-ac59-2504583b9d54/cka_from_cncfsite__281_29.png"
+            "badgeImageUrl": "/cka-badge.png"
         }
     ],
     "cvUrl": "/SYCV.pdf",
     "skills": {
-        "software": [
-            "Microsoft Office",
-            "LibreOffice",
-            "Git",
+        "Cloud & infrastructure": [
+            "Kubernetes",
+            "Terraform",
+            "Google Cloud Platform (GCP)",
+            "Oracle Cloud Infrastructure (OCI)",
             "Docker",
-            "Jenkins"
+            "Load Balancing",
+            "DNS",
+            "Object Storage"
         ],
-        "programming": [
-            "JavaScript/TypeScript",
-            "Rust",
-            "C/C++",
-            "Python"
-        ],
-        "operating": [
-            "Linux System Administrator",
-            "PostgreSQL",
-            "Elasticsearch",
-            "Redis",
+        "DevOps & automation": [
+            "Git",
+            "Jenkins",
+            "GitLab CI",
+            "ArgoCD",
+            "Ansible",
+            "Helm",
+            "Linux Administration",
             "Nginx",
             "Apache"
         ],
-        "extra": [
-            "HTML",
-            "CSS",
-            "HTML5",
-            "CSS3",
-            "Automation"
-        ],
-        "frameworks": [
+        "Backend & languages": [
+            "JavaScript/TypeScript",
+            "Python",
+            "Rust",
+            "C/C++",
             "NestJS",
-            "NextJS/ReactJS",
-            "NuxtJS/VueJS",
-            "NodeJS"
+            "NuxtJS/Vue.js",
+            "Next.js/React",
+            "Node.js",
+            "PostgreSQL",
+            "Elasticsearch",
+            "Redis"
         ],
-        "cloud": [
-            "Oracle Cloud Infrastructure",
-            "Google Cloud Platform",
-            "Kubernetes",
-            "Terraform",
-            "Domain Name System (DNS)",
-            "Object Storage",
-            "Block Storage",
-            "Load Balancer",
-            "Containers"
-        ],
-        "other": [
-            "GTK",
-            "Ffmpeg",
+        "Other tools": [
             "Camunda",
             "Directus",
+            "FFmpeg",
+            "GTK",
             "LXC",
             "Incus"
         ]
@@ -196,7 +192,7 @@
             "url": "https://www.linkedin.com/in/salem-yaslem"
         },
         "Bahr": {
-            "icon": "fa-solid fa-question",
+            "icon": "fa-solid fa-briefcase",
             "name": "Bahr",
             "url": "https://bahr.sa/en/profile/freelancer/0190c221-fb0f-7c50-ba46-a8f616ab7917"
         }

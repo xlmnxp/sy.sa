@@ -1,35 +1,37 @@
 <template>
-    <div class="min-h-screen bg-gray-100 dark:bg-gray-900 p-8">
-        <div class="container mx-auto">
-            <h1 class="text-3xl font-bold text-primary dark:text-primary-dark mb-8 animate-fadeIn">{{ $t("repos.title") }}</h1>
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+        <header class="mb-8 max-w-2xl">
+            <h1 class="text-3xl font-bold tracking-tight text-ink dark:text-ink-dark sm:text-4xl">
+                {{ $t("repos.title") }}
+            </h1>
+            <p class="mt-3 text-muted dark:text-muted-dark">{{ $t("repos.intro") }}</p>
+        </header>
 
-            <RepoSearch v-model="searchQuery" v-model:sort-by="sortBy" class="animate-fadeIn" />
+        <RepoSearch v-model="searchQuery" v-model:sort-by="sortBy" />
 
-            <div v-if="status == 'pending'" class="flex justify-center items-center h-64 animate-fadeIn">
-                <LoadingIndicator />
-            </div>
-
-            <div v-else-if="error"
-                class="bg-red-100 dark:bg-red-900 border border-red-400 dark:border-red-600 text-red-700 dark:text-red-300 px-4 py-3 rounded animate-fadeIn">
-                <p>{{ $t("repos.error") }}</p>
-            </div>
-
-            <div v-else-if="filteredRepos.length === 0" class="text-center py-12 animate-fadeIn">
-                <p class="text-gray-600 dark:text-gray-400">{{ $t("repos.noResults") }}</p>
-            </div>
-
-            <TransitionGroup v-else name="repo-list" tag="div"
-                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <RepoCard v-for="(repo, index) in filteredRepos" :key="repo.id" :repo="repo" />
-            </TransitionGroup>
+        <div v-if="status == 'pending'" class="flex h-64 items-center justify-center">
+            <LoadingIndicator />
         </div>
+
+        <div v-else-if="error" role="alert"
+            class="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-red-900 dark:border-red-800 dark:bg-red-950/50 dark:text-red-100">
+            <p>{{ $t("repos.error") }}</p>
+        </div>
+
+        <div v-else-if="filteredRepos.length === 0" class="surface-card px-6 py-12 text-center">
+            <p class="text-muted dark:text-muted-dark">{{ $t("repos.noResults") }}</p>
+        </div>
+
+        <TransitionGroup v-else name="repo-list" tag="div"
+            class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <RepoCard v-for="repo in filteredRepos" :key="repo.id" :repo="repo" />
+        </TransitionGroup>
     </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { usePersonalInfo } from '~/common/utils'
-const personalInfo = await usePersonalInfo()
 
 interface Repository {
     id: number
@@ -42,15 +44,36 @@ interface Repository {
     updated_at: string
 }
 
-const { data: repos, status, error } = await useLazyFetch<Repository[]>('https://api.github.com/users/xlmnxp/repos?per_page=100')
+const { t } = useI18n()
+const localePath = useLocalePath()
+const personalInfo = usePersonalInfo()
+
+const { data: repos, status, error } = await useLazyFetch<Repository[]>(
+    'https://api.github.com/users/xlmnxp/repos?per_page=100',
+    {
+        transform: (data) => data.map((repo) => ({
+            id: repo.id,
+            name: repo.name,
+            html_url: repo.html_url,
+            description: repo.description,
+            language: repo.language,
+            stargazers_count: repo.stargazers_count,
+            forks_count: repo.forks_count,
+            updated_at: repo.updated_at,
+        })),
+    }
+)
 
 const searchQuery = ref('')
 const sortBy = ref('stars')
 
-const { t } = useI18n()
-
-useHead({
-  title: `${personalInfo.name} - ${t("navigation.repositories")}`,
+useSeoMeta({
+    title: computed(() => `${personalInfo.value.name} — ${t("repos.title")}`),
+    description: computed(() => t('meta.reposDescription')),
+    ogTitle: computed(() => `${personalInfo.value.name} — ${t("repos.title")}`),
+    ogDescription: computed(() => t('meta.reposDescription')),
+    ogType: 'website',
+    ogUrl: computed(() => `https://sy.sa${localePath('/repos')}`),
 })
 
 const filteredRepos = computed(() => {
@@ -58,7 +81,6 @@ const filteredRepos = computed(() => {
 
     let filtered = [...repos.value]
 
-    // Apply search filter
     if (searchQuery.value) {
         const query = searchQuery.value.toLowerCase()
         filtered = filtered.filter(repo =>
@@ -67,7 +89,6 @@ const filteredRepos = computed(() => {
         )
     }
 
-    // Apply sorting
     filtered.sort((a, b) => {
         switch (sortBy.value) {
             case 'stars':
@@ -89,13 +110,13 @@ const filteredRepos = computed(() => {
 .repo-list-move,
 .repo-list-enter-active,
 .repo-list-leave-active {
-    transition: all 0.1s ease;
+    transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
 .repo-list-enter-from,
 .repo-list-leave-to {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(12px);
 }
 
 .repo-list-leave-active {

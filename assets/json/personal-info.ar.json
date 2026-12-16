@@ -11,14 +11,21 @@
         }
     ],
     "email": "s@sy.sa",
-    "summary": "محترف ذو خبرة مع خلفية قوية في استخدام مختلف الأدوات والتقنيات المتعلقة بالحوسبة السحابية، وتطوير الويب، وعمليات التطوير والتشغيل، وإدارة النظم، والتحكم بالإصدارات، والحوسبة المحوسبة، والتكامل والنشر المستمر.",
+    "summary": "مهندس برمجيات وعمليات مقيم في الرياض، وأعمل حالياً مهندس برمجيات في Jeel\u00a0Pay. أعمل على البنية التحتية السحابية وخدمات الواجهة الخلفية وخطوط التسليم الآلية، مع خبرة عملية في Kubernetes وTerraform وCI/CD.",
     "experiences": [
+        {
+            "company": "Jeel Pay",
+            "position": "مهندس برمجيات",
+            "startDate": "سبتمبر 2026",
+            "endDate": "حتى الآن",
+            "responsibilities": []
+        },
         {
             "company": "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
             "position": "أخصائي عمليات وأتمتة",
             "type": "دوام جزئي",
             "startDate": "فبراير 2025",
-            "endDate": "حتى الآن",
+            "endDate": "أغسطس 2026",
             "responsibilities": [
                 "تطوير وصيانة خدمات الواجهة الخلفية والبنية التحتية لمنصة اجتماعات ديم باستخدام Kubernetes وHelm وAnsible",
                 "تكوين وتحسين منصة LiveKit لتلبية متطلبات اجتماعات ديم، بما في ذلك ضبط الأداء وحل المشاكل",
@@ -105,66 +112,55 @@
     ],
     "certificates": [
         {
-            "name": "مدير Kubernetes معتمد (CKA)",
+            "name": "مدير Kubernetes المعتمد (CKA)",
             "issuer": "مؤسسة Linux",
             "issueDate": "2025",
             "certificateId": "LF-fo87wpb5ee",
             "url": "https://www.credly.com/badges/2bc89238-bd2b-425f-a810-68cee6972a57",
-            "badgeImageUrl": "https://images.credly.com/images/8b8ed108-e77d-4396-ac59-2504583b9d54/cka_from_cncfsite__281_29.png"
+            "badgeImageUrl": "/cka-badge.png"
         }
     ],
     "cvUrl": "/SYCV.pdf",
     "skills": {
-        "البرمجيات": [
-            "مايكروسوفت أوفيس (Microsoft Office)",
-            "ليبر أوفيس (LibreOffice)",
-            "جيت (Git)",
-            "دوكر (Docker)",
-            "جنكنز (Jenkins)"
-        ],
-        "البرمجة": [
-            "جافاسكريبت/تايبسكريبت (JavaScript/TypeScript)",
-            "رست (Rust)",
-            "سي/سي++ (C/C++)",
-            "بايثون (Python)"
-        ],
-        "العمليات": [
-            "إدارة نظام لينكس (Linux System Administrator)",
-            "بوستجريسكل (PostgreSQL)",
-            "إلستيك سيرش (Elasticsearch)",
-            "ريديس (Redis)",
-            "انجنيكس (Nginx)",
-            "أباتشي (Apache)"
-        ],
-        "اضافية": [
-            "HTML",
-            "CSS",
-            "HTML5",
-            "CSS3",
-            "أتمتة"
-        ],
-        "أطر العمل": [
-            "NestJS",
-            "NextJS/ReactJS",
-            "NuxtJS/VueJS",
-            "NodeJS"
-        ],
-        "الخدمات السحابية": [
-            "البنية التحتية السحابية لأوراكل (OCI)",
+        "البنية التحتية السحابية": [
+            "Kubernetes",
+            "Terraform",
             "منصة جوجل السحابية (GCP)",
-            "كوبرنيتس (Kubernetes)",
-            "تيرافورم (Terraform)",
+            "البنية التحتية السحابية لأوراكل (OCI)",
+            "Docker",
+            "توزيع الحمل",
             "أنظمة أسماء النطاقات (DNS)",
-            "تخزين الكائنات (Object Storage)",
-            "تخزين الكتل (Block Storage)",
-            "توزيع الحمل (Load Balancing)",
-            "الحاويات (Containers)"
+            "تخزين الكائنات"
         ],
-        "أخرى": [
-            "GTK",
-            "Ffmpeg",
+        "العمليات والأتمتة": [
+            "Git",
+            "Jenkins",
+            "GitLab CI",
+            "ArgoCD",
+            "Ansible",
+            "Helm",
+            "إدارة أنظمة لينكس",
+            "Nginx",
+            "Apache"
+        ],
+        "الواجهة الخلفية واللغات": [
+            "JavaScript/TypeScript",
+            "Python",
+            "Rust",
+            "C/C++",
+            "NestJS",
+            "Nuxt.js/Vue.js",
+            "Next.js/React",
+            "Node.js",
+            "PostgreSQL",
+            "Elasticsearch",
+            "Redis"
+        ],
+        "أدوات أخرى": [
             "Camunda",
             "Directus",
+            "FFmpeg",
+            "GTK",
             "LXC",
             "Incus"
         ]
@@ -196,7 +192,7 @@
             "url": "https://www.linkedin.com/in/salem-yaslem"
         },
         "Bahr": {
-            "icon": "fa-solid fa-question",
+            "icon": "fa-solid fa-briefcase",
             "name": "بحر",
             "url": "https://bahr.sa/en/profile/freelancer/0190c221-fb0f-7c50-ba46-a8f616ab7917"
         }

@@ -1,16 +1,42 @@
 import { library, config } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { fas } from '@fortawesome/free-solid-svg-icons'
-import { fab } from '@fortawesome/free-brands-svg-icons'
+import {
+    faArrowRight,
+    faArrowUpRightFromSquare,
+    faBriefcase,
+    faCertificate,
+    faCheck,
+    faCopy,
+    faDownload,
+    faEnvelope,
+    faLocationDot,
+} from '@fortawesome/free-solid-svg-icons'
+import {
+    faGithub,
+    faLinkedin,
+    faTelegram,
+    faXTwitter,
+} from '@fortawesome/free-brands-svg-icons'
 
-// This is important, we are going to let Nuxt worry about the CSS
+// Let Nuxt handle the Font Awesome CSS
 config.autoAddCss = false
 
-// You can add your icons directly in this plugin. See other examples for how you
-// can add other styles or just individual icons.
-library.add(fas)
-library.add(fab)
+library.add(
+    faArrowRight,
+    faArrowUpRightFromSquare,
+    faBriefcase,
+    faCertificate,
+    faCheck,
+    faCopy,
+    faDownload,
+    faEnvelope,
+    faLocationDot,
+    faGithub,
+    faLinkedin,
+    faTelegram,
+    faXTwitter,
+)
 
 export default defineNuxtPlugin(() => {
-    // Empty plugin function
+    // Icons are registered above; nothing else to do here.
 })

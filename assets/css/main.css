@@ -1,3 +1,153 @@
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Rubik", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --color-canvas: #e9f2ee;
+  --color-canvas-dark: #09120f;
+  --color-surface: #fbfdfc;
+  --color-surface-dark: #111e1a;
+  --color-ink: #10231d;
+  --color-ink-dark: #eef7f2;
+  --color-muted: #4c6259;
+  --color-muted-dark: #a8beb5;
+  --color-line: #d8d4c7;
+  --color-line-dark: #263a32;
+  --color-accent: #0a6a52;
+  --color-accent-dark: #6edbb8;
+  --color-accent-soft: #dff1ea;
+  --color-accent-soft-dark: #12342b;
+  --color-panel: #0b2a22;
+  --color-panel-ink: #f4f1e8;
+  --color-panel-muted: #bdd4ca;
+  --color-panel-accent: #7fe3c2;
+  --color-warn-bg: #fbf0d9;
+  --color-warn-bg-dark: #2a2112;
+  --color-warn-ink: #6b4300;
+  --color-warn-ink-dark: #f0cf96;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+    caret-color: var(--color-accent);
+    scrollbar-color: #8ba198 transparent;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    caret-color: var(--color-accent-dark);
+    scrollbar-color: #3b554c transparent;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased dark:bg-canvas-dark dark:text-ink-dark;
+    font-family: var(--font-sans);
+    background-image: linear-gradient(145deg, #d3e8e0 0%, #eef7f3 48%, #d5e4f1 100%);
+    background-attachment: fixed;
+  }
+
+  html.dark body {
+    background-image: linear-gradient(145deg, #05100d 0%, #10241d 50%, #071411 100%);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  html.dark ::selection {
+    background-color: var(--color-accent-dark);
+    color: var(--color-canvas-dark);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: var(--color-accent-dark);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#075441] dark:bg-accent-dark dark:text-canvas-dark dark:hover:bg-[#8ee9cb];
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent dark:border-line-dark dark:bg-surface-dark dark:text-ink-dark dark:hover:border-accent-dark dark:hover:text-accent-dark;
+  }
+
+  .surface-card {
+    @apply rounded-xl border border-line bg-surface dark:border-line-dark dark:bg-surface-dark;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink dark:border-line-dark dark:bg-surface-dark dark:text-ink-dark;
+  }
+
+  .skip-link {
+    @apply fixed start-4 top-4 z-[60] rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-transform dark:bg-accent-dark dark:text-canvas-dark;
+    transform: translateY(calc(-100% - 2rem));
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-reveal {
+  animation: rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-reveal-late {
+  animation-delay: 90ms;
+}
+
+[dir="rtl"] .rtl-flip {
+  scale: -1 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
