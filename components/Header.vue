@@ -1,143 +1,199 @@
 <template>
     <header
-        class="bg-primary/10 dark:bg-primary/5 text-primary dark:text-primary-dark py-4 px-4 sm:px-6 relative overflow-hidden">
-        <div class="container mx-auto relative z-10 flex sm:flex-row items-center justify-between gap-4 sm:gap-0">
-            <div class="flex sm:flex-row items-center text-start">
-                <img src="/profile-photo.jpg" alt="Salem Yaslem Al-saiari"
-                    class="w-16 h-16 sm:w-20 sm:h-20 rounded-full me-4 border-2 border-primary dark:border-primary-dark shadow-lg animate-fadeIn">
-                <div>
-                    <h1 class="text-base sm:text-3xl font-bold animate-slideInFromRight">{{ personalInfo.name }}</h1>
-                    <p class="text-xs sm:text-xl mt-1 animate-slideInFromRight text-primary-dark dark:text-primary">{{
-                        personalInfo.title }}</p>
-                </div>
-            </div>
-            <!-- Desktop nav -->
-            <div class="hidden sm:flex items-center print:hidden">
-                <nav class="flex items-center mx-2">
-                    <NuxtLink :to="localePath('/')"
-                        class="text-primary dark:text-primary-dark hover:text-primary-dark dark:hover:text-primary transition-colors mx-2">
-                        {{ $t('navigation.home') }}</NuxtLink>
-                    <NuxtLink :to="localePath('/repos')"
-                        class="text-primary dark:text-primary-dark hover:text-primary-dark dark:hover:text-primary transition-colors mx-2">
-                        {{ $t('navigation.repositories') }}</NuxtLink>
-                    <NuxtLink :to="localePath('/services')"
-                        class="text-primary dark:text-primary-dark hover:text-primary-dark dark:hover:text-primary transition-colors mx-2">
-                        {{ $t('navigation.services') }}</NuxtLink>
+        class="sticky top-0 z-40 border-b border-line/80 bg-canvas/90 backdrop-blur-md dark:border-line-dark/80 dark:bg-canvas-dark/90 print:hidden">
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+            <NuxtLink :to="localePath('/')"
+                class="flex min-w-0 items-center rounded-md text-sm font-semibold tracking-tight sm:text-base">
+                <span class="truncate">{{ personalInfo.name }}</span>
+            </NuxtLink>
+
+            <div class="hidden items-center gap-1 md:flex">
+                <nav class="flex items-center" :aria-label="$t('navigation.primary')">
+                    <NuxtLink :to="localePath('/')" class="nav-link">
+                        {{ $t('navigation.home') }}
+                    </NuxtLink>
+                    <NuxtLink :to="localePath('/repos')" class="nav-link">
+                        {{ $t('navigation.repositories') }}
+                    </NuxtLink>
+                    <NuxtLink :to="localePath('/services')" class="nav-link">
+                        {{ $t('navigation.services') }}
+                    </NuxtLink>
                 </nav>
-                <a @click="switchLanguage($i18n.locale === 'en' ? 'ar' : 'en'); $event.preventDefault()" :href="switchLocalePath($i18n.locale === 'en' ? 'ar' : 'en')"
-                    class="mx-1 px-3 py-1 rounded-md text-sm font-medium text-primary dark:text-primary-dark hover:bg-primary/10 dark:hover:bg-primary/5 transition-colors flex items-center">
-                    <svg class="w-5 h-5 me-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
+                <span aria-hidden="true" class="mx-2 h-5 w-px bg-line dark:bg-line-dark"></span>
+                <NuxtLink :to="switchLocalePath(otherLocale)"
+                    class="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-ink transition-colors hover:bg-accent-soft dark:text-ink-dark dark:hover:bg-accent-soft-dark"
+                    :aria-label="$t('accessibility.switchLanguage')">
+                    <svg aria-hidden="true" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
                     </svg>
-                    {{ $i18n.locale === 'en' ? 'العربية' : 'English' }}
-                </a>
+                    {{ otherLocaleLabel }}
+                </NuxtLink>
                 <ThemeToggle />
             </div>
-            <!-- Hamburger button for mobile -->
-            <div class="sm:hidden flex flex-row">
+
+            <div class="flex items-center gap-1 md:hidden">
                 <ThemeToggle />
-                <button
-                    class="mx-1 px-3 py-1 rounded-md text-sm font-medium text-primary dark:text-primary-dark hover:bg-primary/10 dark:hover:bg-primary/5 transition-colors items-center"
-                    @click="menuOpen = !menuOpen" aria-label="Toggle navigation">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <button ref="triggerRef" type="button"
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink transition-colors hover:bg-accent-soft dark:text-ink-dark dark:hover:bg-accent-soft-dark"
+                    :aria-label="menuOpen ? $t('navigation.closeMenu') : $t('navigation.openMenu')"
+                    :aria-expanded="menuOpen" aria-controls="mobile-menu" @click="menuOpen = !menuOpen">
+                    <svg v-if="menuOpen" aria-hidden="true" class="h-6 w-6" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    <svg v-else aria-hidden="true" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
                 </button>
             </div>
         </div>
-        <!-- Mobile nav fullscreen overlay -->
+
         <Teleport to="body">
-            <transition name="fade" enter-active-class="animate-fadeIn" leave-active-class="animate-fadeOut">
-                <div v-if="menuOpen"
-                    class="fixed inset-0 z-50 bg-gray-100/95 dark:bg-gray-900/95 text-primary-dark dark:text-primary flex flex-col items-center justify-center print:hidden backdrop-blur-md">
-                    <button
-                        class="fixed bottom-4 px-4 py-2 rounded-full text-lg font-medium text-primary dark:text-primary-dark bg-white/80 dark:bg-gray-800/80 shadow-lg hover:bg-primary/20 dark:hover:bg-primary/10 transition-colors flex items-center z-[60] focus:outline-none focus:ring-2 focus:ring-primary"
-                        @click="menuOpen = false" aria-label="Close navigation">
-                        <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
-                    <nav class="flex flex-col items-center gap-6">
-                        <NuxtLink :to="localePath('/')" class="text-2xl font-semibold" @click="menuOpen = false">
+            <Transition name="menu">
+                <div v-if="menuOpen" id="mobile-menu" ref="menuRef" role="dialog" aria-modal="true"
+                    :aria-label="$t('navigation.mobileMenu')" :dir="dir"
+                    class="fixed inset-0 z-50 flex flex-col bg-canvas px-6 py-4 text-ink dark:bg-canvas-dark dark:text-ink-dark md:hidden print:hidden">
+                    <div class="flex h-8 items-center justify-between gap-4">
+                        <span class="truncate text-sm font-semibold">{{ personalInfo.name }}</span>
+                        <button ref="closeButtonRef" type="button"
+                            class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink transition-colors hover:bg-accent-soft dark:text-ink-dark dark:hover:bg-accent-soft-dark"
+                            :aria-label="$t('navigation.closeMenu')" @click="menuOpen = false">
+                            <svg aria-hidden="true" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <nav class="mt-10 flex flex-col gap-1" :aria-label="$t('navigation.mobileMenu')">
+                        <NuxtLink :to="localePath('/')" class="mobile-link" @click="menuOpen = false">
                             {{ $t('navigation.home') }}
                         </NuxtLink>
-                        <NuxtLink :to="localePath('/repos')" class="text-2xl font-semibold" @click="menuOpen = false">
+                        <NuxtLink :to="localePath('/repos')" class="mobile-link" @click="menuOpen = false">
                             {{ $t('navigation.repositories') }}
                         </NuxtLink>
-                        <NuxtLink :to="localePath('/services')" class="text-2xl font-semibold"
-                            @click="menuOpen = false">
+                        <NuxtLink :to="localePath('/services')" class="mobile-link" @click="menuOpen = false">
                             {{ $t('navigation.services') }}
                         </NuxtLink>
-                        <a @click="switchLanguage($i18n.locale === 'en' ? 'ar' : 'en'); menuOpen = false; $event.preventDefault()" :href="switchLocalePath($i18n.locale === 'en' ? 'ar' : 'en')"
-                            class="px-3 py-1 text-lg font-medium mt-4 rounded-md font-medium text-primary dark:text-primary-dark hover:bg-primary/10 dark:hover:bg-primary/5 transition-colors flex items-center">
-                            <svg class="w-5 h-5 me-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
+                    </nav>
+
+                    <div class="mt-auto space-y-3 border-t border-line pt-6 dark:border-line-dark">
+                        <NuxtLink :to="switchLocalePath(otherLocale)"
+                            class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-line px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent dark:border-line-dark dark:text-ink-dark dark:hover:border-accent-dark dark:hover:text-accent-dark"
+                            :aria-label="$t('accessibility.switchLanguage')" @click="menuOpen = false">
+                            <svg aria-hidden="true" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
                             </svg>
-                            {{ $i18n.locale === 'en' ? 'العربية' : 'English' }}
+                            {{ otherLocaleLabel }}
+                        </NuxtLink>
+                        <a v-if="personalInfo.cvUrl" :href="personalInfo.cvUrl" download class="btn-primary w-full"
+                            @click="menuOpen = false">
+                            <FontAwesomeIcon icon="fa-solid fa-download" class="h-4 w-4" aria-hidden="true" />
+                            {{ $t('home.downloadCV') }}
                         </a>
-                    </nav>
+                    </div>
                 </div>
-            </transition>
+            </Transition>
         </Teleport>
     </header>
 </template>
+
 <script setup lang="ts">
-import { ref } from 'vue'
-import { usePersonalInfo } from '../common/utils'
-const personalInfo = await usePersonalInfo()
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { usePersonalInfo } from '~/common/utils'
+
+const personalInfo = usePersonalInfo()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
-const router = useRouter()
+
+const dir = computed(() => (locale.value === 'ar' ? 'rtl' : 'ltr'))
+const otherLocale = computed(() => (locale.value === 'en' ? 'ar' : 'en'))
+const otherLocaleLabel = computed(() => (locale.value === 'en' ? 'العربية' : 'English'))
 
 const menuOpen = ref(false)
+const triggerRef = ref<HTMLButtonElement | null>(null)
+const closeButtonRef = ref<HTMLButtonElement | null>(null)
+const menuRef = ref<HTMLElement | null>(null)
 
-async function switchLanguage(language: string) {
-    const switchLanguage = switchLocalePath(language as Parameters<typeof switchLocalePath>[0]);
-    router.push(switchLanguage)
+watch(menuOpen, async (open) => {
+    if (typeof document === 'undefined') return
+    document.body.style.overflow = open ? 'hidden' : ''
+    await nextTick()
+    if (open) closeButtonRef.value?.focus()
+    else triggerRef.value?.focus()
+})
+
+function onKeydown(event: KeyboardEvent) {
+    if (!menuOpen.value) return
+    if (event.key === 'Escape') {
+        menuOpen.value = false
+        return
+    }
+    if (event.key !== 'Tab') return
+    const focusable = menuRef.value?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+    if (!focusable?.length) return
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+    }
 }
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onBeforeUnmount(() => {
+    window.removeEventListener('keydown', onKeydown)
+    if (typeof document !== 'undefined') document.body.style.overflow = ''
+})
 </script>
-<style>
-.router-link-active {
-    font-weight: 600;
+
+<style scoped>
+@reference "../assets/css/main.css";
+
+.nav-link {
+    @apply inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted transition-colors hover:text-ink dark:text-muted-dark dark:hover:text-ink-dark;
     position: relative;
 }
 
-.router-link-active::after {
+.nav-link.router-link-exact-active {
+    @apply font-semibold text-accent dark:text-accent-dark;
+}
+
+.nav-link.router-link-exact-active::after {
     content: '';
     position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 100%;
+    inset-inline: 0.75rem;
+    bottom: 0.35rem;
     height: 2px;
+    border-radius: 9999px;
     background-color: currentColor;
-    border-radius: 2px;
 }
 
-/* Optional: fadeIn animation for mobile menu */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.mobile-link {
+    @apply rounded-lg px-3 py-3 text-2xl font-semibold text-ink transition-colors hover:bg-accent-soft dark:text-ink-dark dark:hover:bg-accent-soft-dark;
 }
 
-.animate-fadeIn {
-    animation: fadeIn 0.2s ease;
+.mobile-link.router-link-exact-active {
+    @apply text-accent dark:text-accent-dark;
 }
 
-.animate-fadeOut {
-    animation: fadeIn 0.2s ease reverse;
+.menu-enter-active,
+.menu-leave-active {
+    transition: opacity 0.18s ease;
+}
+
+.menu-enter-from,
+.menu-leave-to {
+    opacity: 0;
 }
 </style>

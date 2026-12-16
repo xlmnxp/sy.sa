@@ -2,55 +2,117 @@
   "navigation": {
     "home": "الرئيسية",
     "repositories": "المستودعات",
-    "services": "الخدمات"
+    "services": "الخدمات",
+    "openMenu": "فتح قائمة التنقل",
+    "closeMenu": "إغلاق قائمة التنقل",
+    "mobileMenu": "تنقل الموقع",
+    "primary": "التنقل الرئيسي"
+  },
+  "accessibility": {
+    "skipToContent": "الانتقال إلى المحتوى",
+    "switchLanguage": "التبديل إلى اللغة الإنجليزية",
+    "switchToLight": "التبديل إلى الوضع النهاري",
+    "switchToDark": "التبديل إلى الوضع الليلي",
+    "opensInNewTab": "يفتح في تبويب جديد",
+    "externalLink": "رابط خارجي"
+  },
+  "meta": {
+    "homeDescription": "الموقع الشخصي لسالم يسلم الصيعري، مهندس برمجيات وعمليات في الرياض يعمل على Kubernetes والبنية التحتية السحابية وCI/CD.",
+    "reposDescription": "مستودعات سالم يسلم الصيعري مفتوحة المصدر على GitHub.",
+    "servicesDescription": "خدمات شبكة عامة يشغلها سالم يسلم الصيعري: نقطة اتصال Yggdrasil وخادم Bridge46."
   },
   "home": {
-    "about": "نبذة عني",
+    "downloadCV": "تحميل السيرة الذاتية (PDF)",
+    "emailMe": "راسلني عبر البريد",
+    "basedIn": "المقر",
+    "currentRole": "الدور الحالي",
+    "certified": "شهادة معتمدة",
+    "explore": "المستودعات والخدمات العامة",
+    "reposCardTitle": "مستودعات GitHub",
+    "reposCardDescription": "مشاريع وتجارب مفتوحة المصدر مع البحث والترتيب حسب النجوم أو الاسم أو آخر تحديث.",
+    "reposCardAction": "استعراض المستودعات",
+    "servicesCardTitle": "خدمات الشبكة العامة",
+    "servicesCardDescription": "نقطة اتصال عامة لشبكة Yggdrasil وخادم Bridge46 لربط IPv4/IPv6، متاحة للجميع.",
+    "servicesCardAction": "استكشاف الخدمات",
     "experience": "الخبرات",
+    "current": "الحالي",
+    "showHistory": "عرض سجل الدور الكامل ({count} فترات)",
+    "hideHistory": "إخفاء سجل الدور",
     "skills": "المهارات",
     "education": "التعليم",
     "certificates": "الشهادات",
-    "contact": "التواصل",
-    "connect": "تواصل معي",
+    "credentials": "التعليم والشهادات",
+    "contact": "تواصل معي",
+    "contactLead": "يسعدني التواصل حول تطوير البرمجيات وعمليات التشغيل والبنية التحتية السحابية. البريد الإلكتروني أسرع وسيلة للوصول إليّ.",
     "email": "البريد الإلكتروني",
     "location": "الموقع",
+    "copyEmail": "نسخ البريد الإلكتروني",
+    "emailCopied": "تم نسخ البريد الإلكتروني",
+    "findMeOnline": "حساباتي على الإنترنت",
     "allRightsReserved": "جميع الحقوق محفوظة",
+    "footerTagline": "مهندس برمجيات وعمليات في الرياض.",
     "at": "في",
     "in": "في",
-    "downloadCV": "نزل سيرتي",
     "issuedBy": "صادر من",
     "issueDate": "تاريخ الإصدار",
     "certificateId": "رقم الشهادة",
     "viewCertificate": "عرض الشهادة"
   },
   "repos": {
-    "title": "مستودعاتي على GitHub",
+    "title": "مستودعات GitHub",
+    "intro": "مشاريع وتجارب مفتوحة المصدر من GitHub.",
     "search": "البحث في المستودعات...",
+    "searchLabel": "البحث في المستودعات",
+    "sortLabel": "ترتيب المستودعات",
     "sort": {
       "stars": "ترتيب حسب النجوم",
       "name": "ترتيب حسب الاسم",
       "updated": "ترتيب حسب آخر تحديث"
     },
     "noResults": "لم يتم العثور على مستودعات تطابق بحثك.",
-    "loading": "جاري التحميل...",
+    "loading": "جاري تحميل المستودعات...",
     "error": "فشل تحميل المستودعات. الرجاء المحاولة لاحقاً.",
-    "updated": "آخر تحديث"
+    "updated": "آخر تحديث",
+    "noDescription": "لا يوجد وصف.",
+    "stars": "نجمة",
+    "forks": "تفرع"
   },
   "services": {
     "title": "الخدمات العامة",
+    "intro": "خدمات بنية تحتية عامة أشغلها لخدمة المجتمع.",
     "yggdrasil": {
       "title": "نقطة اتصال شبكة Yggdrasil",
       "description": "شبكة Yggdrasil هي شبكة لا مركزية تعمل بنظام النظير للنظير وتنشئ شبكة IPv6 مشفرة. تساعد نقطة الاتصال العامة هذه المستخدمين على الاتصال بشبكة Yggdrasil وتعزيز اتصالها.",
-      "endpoints": "نقاط الاتصال المتاحة"
+      "endpoints": "نقاط الاتصال المتاحة",
+      "steps": {
+        "one": "تثبيت Yggdrasil على نظامك",
+        "two": "إضافة عنوان النظير إلى إعدادات Yggdrasil",
+        "three": "إعادة تشغيل خدمة Yggdrasil"
+      }
     },
     "bridge46": {
       "title": "خادم Bridge46 العام",
-      "description": "Bridge46 هي خدمة توفر ربط اتصال IPv4/IPv6. يساعد هذا الخادم العام المستخدمين في الوصول إلى موارد IPv6 من الشبكات التي تدعم IPv4 فقط."
+      "description": "Bridge46 هي خدمة توفر ربط اتصال IPv4/IPv6. يساعد هذا الخادم العام المستخدمين في الوصول إلى موارد IPv6 من الشبكات التي تدعم IPv4 فقط.",
+      "urlLabel": "رابط الخدمة"
     },
     "common": {
       "note": "ملاحظة",
       "disclaimer": "يتم تقديم الخدمة كما هي دون أي ضمانات",
-      "howToUse": "كيفية الاستخدام"
+      "howToUse": "طريقة الاستخدام",
+      "bridgeHowTo": "أنشئ سجل CNAME يشير إلى",
+      "bridgeHowToAfter": "بجوار سجل AAAA الحالي في منطقة DNS. يتولى Bridge46 تحويل IPv4/IPv6 تلقائياً.",
+      "features": "المزايا",
+      "featureBridge": "ربط IPv4 بـ IPv6",
+      "featurePublic": "وصول عام",
+      "featureNoRegistration": "لا يتطلب تسجيلاً",
+      "supportedProtocols": "البروتوكولات المدعومة",
+      "protocolHttp": "HTTP",
+      "protocolHttps": "HTTPS",
+      "protocolWs": "WebSocket (ws)",
+      "protocolWss": "Secure WebSocket (wss)",
+      "protocolMinecraft": "Minecraft (TCP)",
+      "noteSites": "قد لا تعمل بعض المواقع بسبب سياسات الأمان الخاصة بها",
+      "noteHttps": "يتم دعم اتصالات HTTPS ويُنصح باستخدامها"
     }
   }
 }
